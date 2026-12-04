@@ -1,0 +1,18 @@
+{
+  "gates": [
+    {
+      "name": "no_print",
+      "command": ["sh", "-c", "! grep -rn 'print(' src/"],
+      "covers": "debug prints left in src/",
+      "does_not_cover": "logging calls, prints outside src/",
+      "counter_test": { "file": "src/app.py", "injection": "\nprint('debug')\n" }
+    },
+    {
+      "name": "no_todo",
+      "command": ["sh", "-c", "! grep -rn TODO src/"],
+      "covers": "TODO markers left in src/",
+      "does_not_cover": "markers spelled differently (FIXME, XXX)",
+      "counter_test": { "file": "src/app.py", "injection": "\n# TODO remove\n" }
+    }
+  ]
+}
